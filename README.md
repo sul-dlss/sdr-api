@@ -6,7 +6,7 @@
 
 An HTTP API for the SDR.
 
-There is a [OAS 3.0 spec](http://spec.openapis.org/oas/v3.0.2) that documents the API in [openapi.yml].  If you clone this repo, you can view this by opening [docs/index.html](docs/index.html).
+There is an [OAS 3.1 spec](https://spec.openapis.org/oas/v3.1.2) that documents the API in [openapi.yml].  If you clone this repo, you can view this by opening [docs/index.html](docs/index.html).
 
 ## Functionality
 ### Deposit
