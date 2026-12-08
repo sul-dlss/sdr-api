@@ -1,4 +1,8 @@
 openapi: 3.1.2
+# Refs to https://raw.githubusercontent.com/sul-dlss/cocina-models/... are not fetched.
+# ApplicationController#ref_resolver resolves them against the schema.json in the
+# installed cocina-models gem, so validation uses the version in Gemfile.lock.
+# The URLs point at main only so they open a real file.
 info:
   description: Stanford Digital Repository API
   version: 1.0.0
@@ -160,8 +164,8 @@ paths:
             schema:
               oneOf:
                 # Need to set additionalProperties to true for RequestDRO to allow accession parameter.
-                - $ref: "#/components/schemas/RequestDRO"
-                - $ref: "#/components/schemas/RequestCollection"
+                - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/RequestDRO"
+                - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/RequestCollection"
   /v1/resources/{id}:
     get:
       tags:
@@ -176,9 +180,9 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - $ref: "#/components/schemas/DRO"
-                  - $ref: "#/components/schemas/Collection"
-                  - $ref: "#/components/schemas/AdminPolicy"
+                  - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/DRO"
+                  - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/Collection"
+                  - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/AdminPolicy"
         "404":
           description: Not Found
           content:
@@ -203,7 +207,7 @@ paths:
           description: ID of object
           required: true
           schema:
-            $ref: "#/components/schemas/Druid"
+            $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/Druid"
     put:
       tags:
         - objects
@@ -229,7 +233,7 @@ paths:
           description: ID of object
           required: true
           schema:
-            $ref: "#/components/schemas/Druid"
+            $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/Druid"
         - name: accession
           in: query
           description: If set to true the version will be closed
@@ -255,9 +259,9 @@ paths:
           application/json:
             schema:
               oneOf:
-                - $ref: "#/components/schemas/DRO"
-                - $ref: "#/components/schemas/Collection"
-                - $ref: "#/components/schemas/AdminPolicy"
+                - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/DRO"
+                - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/Collection"
+                - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/AdminPolicy"
   /v1/auth/login:
     post:
       tags:
@@ -329,28 +333,6 @@ paths:
             type: string
 components:
   schemas:
-    # Aliases for cocina-models schemas. Reference these (e.g. "#/components/schemas/Druid")
-    # rather than linking to cocina-models directly, so the version appears only here.
-    #
-    # At runtime these refs are resolved against the schema.json in the installed
-    # cocina-models gem (see ApplicationController#ref_resolver), so the tag in the URLs
-    # does not affect request validation. It is used by the published API docs and
-    # external tools, and should match the cocina-models version in Gemfile.lock.
-    #
-    # Do not edit the tag by hand. After cocina-models changes in Gemfile.lock, run:
-    #   bin/rake openapi:sync_cocina_version
-    AdminPolicy:
-      $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.133.0/schema.json#/$defs/AdminPolicy"
-    Collection:
-      $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.133.0/schema.json#/$defs/Collection"
-    DRO:
-      $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.133.0/schema.json#/$defs/DRO"
-    Druid:
-      $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.133.0/schema.json#/$defs/Druid"
-    RequestCollection:
-      $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.133.0/schema.json#/$defs/RequestCollection"
-    RequestDRO:
-      $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.133.0/schema.json#/$defs/RequestDRO"
     BackgroundJobResultResponse:
       type: object
       properties:
@@ -359,7 +341,7 @@ components:
           description: output from the job
           properties:
             druid:
-              $ref: "#/components/schemas/Druid"
+              $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/Druid"
             errors:
               type: array
               items:

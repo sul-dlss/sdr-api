@@ -1,12 +1,11 @@
 [![CircleCI](https://circleci.com/gh/sul-dlss/sdr-api.svg?style=svg)](https://circleci.com/gh/sul-dlss/sdr-api)
 [![codecov](https://codecov.io/github/sul-dlss/sdr-api/graph/badge.svg?token=15B4ZMZJKK)](https://codecov.io/github/sul-dlss/sdr-api)
-[![OpenAPI Validator](http://validator.swagger.io/validator?url=https://raw.githubusercontent.com/sul-dlss/sdr-api/main/openapi.yml)](http://validator.swagger.io/validator/debug?url=https://raw.githubusercontent.com/sul-dlss/sdr-api/main/openapi.yml)
 
 # Stanford Digital Repository API (SDR-API)
 
 An HTTP API for the SDR.
 
-There is an [OAS 3.1 spec](https://spec.openapis.org/oas/v3.1.2) that documents the API in [openapi.yml].  If you clone this repo, you can view this by opening [docs/index.html](docs/index.html).
+There is an [OAS 3.1 spec](https://spec.openapis.org/oas/v3.1.2) that documents the API in [openapi.yml](openapi.yml).
 
 ## Functionality
 ### Deposit
