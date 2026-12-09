@@ -5,7 +5,7 @@
 
 An HTTP API for the SDR.
 
-There is an [OAS 3.1 spec](https://spec.openapis.org/oas/v3.1.2) that documents the API in [openapi.yml](openapi.yml).
+There is an [OAS 3.1 spec](https://spec.openapis.org/oas/v3.1.2) that documents the API in [openapi.yml](openapi.yml). You can browse the generated documentation at [https://sul-dlss.github.io/sdr-api/](https://sul-dlss.github.io/sdr-api/). Cocina models in the documentation come from the cocina-models `main` branch, which may be ahead of the version the app uses (see `Gemfile.lock`).
 
 ## Functionality
 ### Deposit
