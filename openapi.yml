@@ -1,6 +1,17 @@
-openapi: 3.0.0
+openapi: 3.1.2
+# Refs to https://raw.githubusercontent.com/sul-dlss/cocina-models/... are not fetched.
+# ApplicationController#ref_resolver resolves them against the schema.json in the
+# installed cocina-models gem, so validation uses the version in Gemfile.lock.
+# The URLs point at main so they open a real file and the API docs (docs/index.html)
+# can render them.
 info:
-  description: Stanford Digital Repository API
+  description: |-
+    Stanford Digital Repository API
+
+    Cocina models (DRO, Collection, AdminPolicy and the rest) are shown from the
+    [cocina-models](https://github.com/sul-dlss/cocina-models) `main` branch. The
+    API validates requests against the cocina-models version it has installed,
+    which may be older.
   version: 1.0.0
   title: SDR API
   license:
@@ -78,7 +89,7 @@ paths:
         - jobs
       summary: View results of a background job
       description: Used to allow the application run long-running processes out of the request/response cycle
-      operationId: "background_job_results#show"
+      operationId: "background_job_results_show"
       responses:
         "200":
           description: The background job has completed
@@ -111,7 +122,7 @@ paths:
         - objects
       summary: Creates a new object
       description: "Does registration and accessioning of the object"
-      operationId: "objects#create"
+      operationId: "objects_create"
       responses:
         "200":
           description: OK
@@ -160,15 +171,15 @@ paths:
             schema:
               oneOf:
                 # Need to set additionalProperties to true for RequestDRO to allow accession parameter.
-                - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.113.0/schema.json#/$defs/RequestDRO"
-                - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.113.0/schema.json#/$defs/RequestCollection"
+                - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/RequestDRO"
+                - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/RequestCollection"
   /v1/resources/{id}:
     get:
       tags:
         - objects
       summary: Retrieve the object metadata
       description: "Returns a JSON representation of an object, collection or admin policy."
-      operationId: "resources#show"
+      operationId: "resources_show"
       responses:
         "200":
           description: OK
@@ -176,9 +187,9 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.113.0/schema.json#/$defs/DRO"
-                  - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.113.0/schema.json#/$defs/Collection"
-                  - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.113.0/schema.json#/$defs/AdminPolicy"
+                  - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/DRO"
+                  - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/Collection"
+                  - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/AdminPolicy"
         "404":
           description: Not Found
           content:
@@ -203,13 +214,13 @@ paths:
           description: ID of object
           required: true
           schema:
-            $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.113.0/schema.json#/$defs/Druid"
+            $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/Druid"
     put:
       tags:
         - objects
       summary: Update an existing object
       description: "Does update and re-accessioning of the object"
-      operationId: "objects#update"
+      operationId: "objects_update"
       responses:
         "200":
           description: OK
@@ -229,7 +240,7 @@ paths:
           description: ID of object
           required: true
           schema:
-            $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.113.0/schema.json#/$defs/Druid"
+            $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/Druid"
         - name: accession
           in: query
           description: If set to true the version will be closed
@@ -255,15 +266,15 @@ paths:
           application/json:
             schema:
               oneOf:
-                - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.113.0/schema.json#/$defs/DRO"
-                - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.113.0/schema.json#/$defs/Collection"
-                - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.113.0/schema.json#/$defs/AdminPolicy"
+                - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/DRO"
+                - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/Collection"
+                - $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/AdminPolicy"
   /v1/auth/login:
     post:
       tags:
         - authentication
       summary: Retrieve a JSON web token for subsequent requests
-      operationId: "authentication#login"
+      operationId: "authentication_login"
       responses:
         "200":
           description: OK
@@ -303,7 +314,7 @@ paths:
       tags:
         - authentication
       summary: Retrieve a JSON web token for a different user
-      operationId: "authentication#proxy"
+      operationId: "authentication_proxy"
       responses:
         "200":
           description: OK
@@ -337,7 +348,7 @@ components:
           description: output from the job
           properties:
             druid:
-              $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/tags/v0.113.0/schema.json#/$defs/Druid"
+              $ref: "https://raw.githubusercontent.com/sul-dlss/cocina-models/refs/heads/main/schema.json#/$defs/Druid"
             errors:
               type: array
               items:

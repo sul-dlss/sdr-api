@@ -1,12 +1,11 @@
 [![CircleCI](https://circleci.com/gh/sul-dlss/sdr-api.svg?style=svg)](https://circleci.com/gh/sul-dlss/sdr-api)
 [![codecov](https://codecov.io/github/sul-dlss/sdr-api/graph/badge.svg?token=15B4ZMZJKK)](https://codecov.io/github/sul-dlss/sdr-api)
-[![OpenAPI Validator](http://validator.swagger.io/validator?url=https://raw.githubusercontent.com/sul-dlss/sdr-api/main/openapi.yml)](http://validator.swagger.io/validator/debug?url=https://raw.githubusercontent.com/sul-dlss/sdr-api/main/openapi.yml)
 
 # Stanford Digital Repository API (SDR-API)
 
 An HTTP API for the SDR.
 
-There is a [OAS 3.0 spec](http://spec.openapis.org/oas/v3.0.2) that documents the API in [openapi.yml].  If you clone this repo, you can view this by opening [docs/index.html](docs/index.html).
+There is an [OAS 3.1 spec](https://spec.openapis.org/oas/v3.1.2) that documents the API in [openapi.yml](openapi.yml). You can browse the generated documentation at [https://sul-dlss.github.io/sdr-api/](https://sul-dlss.github.io/sdr-api/). Cocina models in the documentation come from the cocina-models `main` branch, which may be ahead of the version the app uses (see `Gemfile.lock`).
 
 ## Functionality
 ### Deposit
